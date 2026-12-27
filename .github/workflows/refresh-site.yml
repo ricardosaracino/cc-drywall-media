@@ -1,0 +1,29 @@
+name: Refresh the C&C Drywall gallery
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gallery/**'
+      - 'website/**'
+      - 'images/**'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: refresh-site
+  cancel-in-progress: true
+jobs:
+  rebuild:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Request a Cloudflare Pages build
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::Photos are saved. Set CLOUDFLARE_DEPLOY_HOOK for automatic builds or rebuild the website manually."
+            exit 0
+          fi
+          curl --proto '=https' --silent --show-error --fail --output /dev/null --max-time 30 --request POST "$HOOK"
+          echo "Cloudflare accepted the build request. Check the Pages deployment before announcing the update."
