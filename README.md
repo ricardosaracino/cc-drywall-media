@@ -2,6 +2,10 @@
 
 Use this repository to update photos on the [C&C Drywall website](https://github.com/ricardosaracino/cc-drywall-modernization). The site copies the images into its own deployment. Visitors view the photos on the website.
 
+**[Add photos](#add-photos)** · [Project folders](#project-folders) · [Build process](#what-happens-at-build-time) · [Publishing](#publishing) · [Inventory](INVENTORY.md)
+
+[Privacy policy](PRIVACY.md) · [Media rights](LICENSE) · [Agent guide](AGENTS.md)
+
 ## Add photos
 
 1. Find the project below. Select **Upload photos** or open its folder and choose **Add file → Upload files**.
@@ -49,5 +53,9 @@ To trigger a Pages build automatically, follow the [deployment guide](https://gi
 - [Website](website/) holds reusable images from the previous site. The site publishes a selection of these files. Keep their IDs intact.
 - [Images](images/) holds the logo and illustrative homepage hero. [Previews](previews/) contains screenshots for the website README.
 - [Inventory](INVENTORY.md) records the original sources and migration counts.
+
+## License
+
+[Media rights](LICENSE) apply to the original files and their published copies.
 
 C&C Drywall and the respective rights holders retain their rights to the images and branding. The website's MIT software license does not grant permission to republish this media.
